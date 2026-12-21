@@ -71,5 +71,25 @@ public static class ScreenUtils
 
     #region Methods
 
+    public static void Initialize()
+    {
+
+        screenWidth = Screen.width;
+        screenHeight = Screen.height;
+
+        float screenZ = -Camera.main.transform.position.z;
+
+        Vector3 lowerLeftCorner = new Vector3(0, 0, screenZ);
+        Vector3 upperRightCorner = new Vector3(screenWidth, screenHeight, screenZ);
+
+        Vector3 lowerLeftCornerWorld = Camera.main.ScreenToWorldPoint(lowerLeftCorner);
+        Vector3 upperRightCornerWorld = Camera.main.ScreenToWorldPoint(upperRightCorner);
+
+        screenLeft = lowerLeftCornerWorld.x;
+        screenRight = upperRightCornerWorld.x;
+        screenTop = upperRightCornerWorld.y;
+        screenBottom = lowerLeftCornerWorld.y;
+    }
+
 
 }
