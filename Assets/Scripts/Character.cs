@@ -26,6 +26,11 @@ public class Character : MonoBehaviour
 
         Vector3 worldPosition = Camera.main.ScreenToWorldPoint(position);
 
+        if (worldPosition.x -colliderHalfWidth < ScreenUtils.ScreenLeft)
+        {
+            worldPosition.x = ScreenUtils.ScreenLeft + colliderHalfWidth;
+        }
+
         gameObject.transform.position = worldPosition;
 
     }

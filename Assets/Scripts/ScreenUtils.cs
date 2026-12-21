@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public static class ScreenUtils
 {
@@ -13,6 +12,8 @@ public static class ScreenUtils
     static float screenRight;
     static float screenTop;
     static float screenBottom;
+
+    #endregion
 
 
     #region Properties
@@ -69,6 +70,8 @@ public static class ScreenUtils
         }
     }
 
+    #endregion
+
     #region Methods
 
     public static void Initialize()
@@ -91,5 +94,6 @@ public static class ScreenUtils
         screenBottom = lowerLeftCornerWorld.y;
     }
 
+    #endregion
 
 }
