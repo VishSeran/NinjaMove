@@ -1,0 +1,75 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public static class ScreenUtils
+{
+
+    #region Fields
+
+    static int screenWidth;
+    static int screenHeight;
+
+    static float screenLeft;
+    static float screenRight;
+    static float screenTop;
+    static float screenBottom;
+
+
+    #region Properties
+
+    public static int ScreenWidth
+    {
+        get
+        {
+            //CheckScreenSizeChanged();
+            return screenWidth;
+        }
+    }
+
+    public static int ScreenHeight
+    {
+        get
+        {
+            //CheckScreenSizeChanged();
+            return screenHeight;
+        }
+    }
+
+    public static float ScreenLeft
+    {
+        get
+        {
+            //CheckScreenSizeChanged();
+            return screenLeft;
+        }
+    }
+
+    public static float ScreenRight{
+        get
+        {
+            return screenRight;
+        }
+    }
+
+    public static float ScreenTop
+    {
+        get
+        {
+            //CheckScreenSizeChanged();
+            return screenTop;
+        }
+    }
+
+    public static float ScreenBottom
+    {
+        get
+        {
+            //CheckScreenSizeChanged();
+            return screenBottom;
+        }
+    }
+
+    #region Methods
+
+
+}

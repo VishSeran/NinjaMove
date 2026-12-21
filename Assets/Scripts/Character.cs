@@ -16,7 +16,6 @@ public class Character : MonoBehaviour
         Vector3 position = Mouse.current.position.ReadValue();
         position.z = -Camera.main.transform.position.z;
 
-
         Vector3 worldPosition = Camera.main.ScreenToWorldPoint(position);
 
         gameObject.transform.position = worldPosition;
