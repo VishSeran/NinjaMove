@@ -3,9 +3,17 @@ using UnityEngine.InputSystem;
 
 public class Character : MonoBehaviour
 {
+
+    //save for efficiency
+    float colliderHalfWidth;
+    float colliderHalfHeight;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        BoxCollider2D collider = GetComponent<BoxCollider2D>();
+        colliderHalfWidth = collider.size.x/2;
+        colliderHalfHeight = collider.size.y / 2;
         
     }
 
