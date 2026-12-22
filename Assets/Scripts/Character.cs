@@ -24,14 +24,41 @@ public class Character : MonoBehaviour
         Vector3 position = Mouse.current.position.ReadValue();
         position.z = -Camera.main.transform.position.z;
 
-        Vector3 worldPosition = Camera.main.ScreenToWorldPoint(position);
+        position = Camera.main.ScreenToWorldPoint(position);
 
-        if (worldPosition.x -colliderHalfWidth < ScreenUtils.ScreenLeft)
+
+        //move the character to the mouse position
+        transform.position = position;
+        ClampInScreen();
+
+
+    }
+
+    void ClampInScreen()
+    {
+        Vector3 position = transform.position;
+
+
+        if( position.x -colliderHalfWidth < ScreenUtils.ScreenLeft)
         {
-            worldPosition.x = ScreenUtils.ScreenLeft + colliderHalfWidth;
+            position.x = ScreenUtils.ScreenLeft + colliderHalfWidth;
+        }
+        else if(position.x  + colliderHalfWidth > ScreenUtils.ScreenRight)
+        {
+            position.x = ScreenUtils.ScreenRight - colliderHalfWidth;
+        }
+        
+        
+        if(position.y  + colliderHalfHeight > ScreenUtils.ScreenTop)
+        {
+            position.y = ScreenUtils.ScreenTop - colliderHalfHeight;
         }
 
-        gameObject.transform.position = worldPosition;
+        else if( position.y - colliderHalfHeight < ScreenUtils.ScreenBottom)
+        {
+            position.y = ScreenUtils.ScreenBottom + colliderHalfHeight;
+        }
 
+        transform.position = position;
     }
 }
