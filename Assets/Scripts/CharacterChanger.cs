@@ -24,6 +24,7 @@ public class CharacterChanger : MonoBehaviour
         );
     }
 
+
     private void OnEnable()
     {
         characterChange.action.Enable();
