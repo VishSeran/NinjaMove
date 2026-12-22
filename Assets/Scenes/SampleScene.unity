@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -269,66 +270,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fd19ba76a23cc646af3a96ca4946045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInitializer
---- !u!1001 &1511972237
-PrefabInstance:
+--- !u!114 &519420034
+MonoBehaviour:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.07883
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.04549
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5145608811008011291, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5613253376325098724, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
-      propertyPath: m_Name
-      value: Ninja_Idle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7355d12439cbe44eb7517ce4553b462, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterChanger
+  prefabObject0: {fileID: 5613253376325098724, guid: 9d3641ec3adab1a498e1e3771e72a5b9, type: 3}
+  prefabObject1: {fileID: 5017349163110669849, guid: 620ceefad08e20043b355af4cebd0d13, type: 3}
+  prefabObject2: {fileID: 3490399501343807932, guid: df86ca6c2ed18a64ab70bd4eee75c61c, type: 3}
+  prefabObject3: {fileID: 6961626330806159175, guid: 4c2a1003e2f596044b32840aeac1d2ea, type: 3}
+  prefabObject4: {fileID: 7870332789031444185, guid: 6174a353f73745f4391baa301b241e3f, type: 3}
+  prefabObject5: {fileID: 7897514737781599401, guid: bd36ba32831c2cc4e86619641487642f, type: 3}
+  prefabObject6: {fileID: 5615506175639409908, guid: c4f40785fe7f12645bc4b4de519389c8, type: 3}
+  characterChange: {fileID: -1310389617920498850, guid: 3fc9d23b59a476745bbe3714e20b69e8, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
-  - {fileID: 1511972237}

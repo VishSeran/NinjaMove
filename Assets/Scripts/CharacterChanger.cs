@@ -2,88 +2,63 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 public class CharacterChanger : MonoBehaviour
 {
+    [SerializeField]
+    private GameObject[] characterPrefabs;
 
     [SerializeField]
-    GameObject prefabObject0;
+    private InputActionReference characterChange;
 
-    [SerializeField]
-    GameObject prefabObject1;
+    private GameObject currentGameObject;
 
-    [SerializeField]
-    GameObject prefabObject2;
-
-    [SerializeField]
-    GameObject prefabObject3;
-
-    [SerializeField]
-    GameObject prefabObject4;
-
-    [SerializeField]
-    GameObject prefabObject5;
-
-    [SerializeField]
-    GameObject prefabObject6;
-
-    GameObject currentGameObject;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (characterPrefabs.Length == 0)
+            return;
 
-        currentGameObject = Instantiate<GameObject>(prefabObject0, Vector3.zero, Quaternion.identity);
-        
+        currentGameObject = Instantiate(
+            characterPrefabs[0],
+            Vector3.zero,
+            Quaternion.identity
+        );
     }
 
-    // Update is called once per frame
+    private void OnEnable()
+    {
+        characterChange.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        characterChange.action.Disable();
+    }
+
     void Update()
     {
-
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (characterChange.action.WasPressedThisFrame())
         {
-            Destroy(currentGameObject);
             ChangeCharacter();
         }
-        
     }
 
     void ChangeCharacter()
     {
+        if (currentGameObject == null || characterPrefabs.Length == 0)
+            return;
 
         Vector3 position = currentGameObject.transform.position;
 
-        int prefabNumber = Random.Range(0, 7);
+        int prefabNumber = Random.Range(0, characterPrefabs.Length);
 
-        if (prefabNumber == 0)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject0, position, Quaternion.identity);
-        }
+        GameObject newCharacter = Instantiate(
+            characterPrefabs[prefabNumber],
+            position,
+            Quaternion.identity
+        );
 
-        else if(prefabNumber == 1)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject1, position, Quaternion.identity);
-        }
-        else if (prefabNumber == 2)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject2, position, Quaternion.identity);
-        }
-        else if (prefabNumber == 3)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject3, position, Quaternion.identity);
-        }
-        else if (prefabNumber == 4)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject4, position, Quaternion.identity);
-        }
-        else if (prefabNumber == 5)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject5, position, Quaternion.identity);
-        }
-        else if (prefabNumber == 6)
-        {
-            currentGameObject = Instantiate<GameObject>(prefabObject6, position, Quaternion.identity);
-        }
+        Destroy(currentGameObject);
+
+        currentGameObject = newCharacter;
     }
-    
 }
